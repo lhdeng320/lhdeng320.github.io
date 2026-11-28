@@ -1,0 +1,129 @@
+<!-- 恋爱周年纪念动态展示（配套在 index.html 中引入） -->
+<style>
+  .love-anniversary {
+    position: relative;
+    overflow: hidden;
+    margin: 0 0 28px;
+    padding: 30px 16px 32px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 55%, #ff9a9e 100%);
+    color: #fff;
+    text-align: center;
+    box-shadow: 0 10px 32px rgba(255, 117, 140, .28);
+  }
+  .love-anniversary .love-hearts {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .love-anniversary .love-hearts i {
+    position: absolute;
+    bottom: -40px;
+    font-style: normal;
+    color: rgba(255, 255, 255, .75);
+    animation: loveFall linear infinite;
+  }
+  @keyframes loveFall {
+    0%   { transform: translateY(0) rotate(0deg) scale(1); opacity: 0; }
+    10%  { opacity: .9; }
+    100% { transform: translateY(-105vh) rotate(360deg) scale(.5); opacity: 0; }
+  }
+  .love-card { position: relative; z-index: 1; }
+  .love-names { font-size: 26px; font-weight: 700; letter-spacing: 3px; }
+  .love-heart {
+    display: inline-block;
+    margin: 0 10px;
+    color: #ff2d55;
+    font-size: 30px;
+    animation: loveBeat 1.2s ease-in-out infinite;
+  }
+  @keyframes loveBeat {
+    0%, 100% { transform: scale(1); }
+    15%      { transform: scale(1.28); }
+    30%      { transform: scale(1); }
+    45%      { transform: scale(1.2); }
+    60%      { transform: scale(1); }
+  }
+  .love-line { margin-top: 10px; font-size: 15px; letter-spacing: 4px; opacity: .92; }
+  .love-count {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .love-item {
+    min-width: 66px;
+    padding: 11px 8px 10px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .16);
+    border: 1px solid rgba(255, 255, 255, .28);
+    backdrop-filter: blur(4px);
+  }
+  .love-num {
+    display: block;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .love-unit { display: block; margin-top: 7px; font-size: 12px; letter-spacing: 2px; opacity: .85; }
+  .love-since { margin-top: 15px; font-size: 13px; letter-spacing: 2px; opacity: .9; }
+</style>
+
+<section class="love-anniversary">
+  <div class="love-hearts" aria-hidden="true"></div>
+  <div class="love-card">
+    <div class="love-names">邓邓 <span class="love-heart">♥</span> 萍萍</div>
+    <div class="love-line">我们在一起已经</div>
+    <div class="love-count">
+      <div class="love-item"><span class="love-num" id="love-days">0</span><span class="love-unit">天</span></div>
+      <div class="love-item"><span class="love-num" id="love-hours">0</span><span class="love-unit">小时</span></div>
+      <div class="love-item"><span class="love-num" id="love-minutes">0</span><span class="love-unit">分</span></div>
+      <div class="love-item"><span class="love-num" id="love-seconds">0</span><span class="love-unit">秒</span></div>
+    </div>
+    <div class="love-since">始于 2025.12.13</div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var start = new Date('2025-12-13T00:00:00+08:00');
+
+  function pad(n) { return n < 10 ? '0' + n : n; }
+
+  function tick() {
+    var ms = Date.now() - start.getTime();
+    if (ms < 0) ms = 0;
+    var d = Math.floor(ms / 86400000);
+    var h = Math.floor((ms % 86400000) / 3600000);
+    var m = Math.floor((ms % 3600000) / 60000);
+    var s = Math.floor((ms % 60000) / 1000);
+    document.getElementById('love-days').textContent = d;
+    document.getElementById('love-hours').textContent = pad(h);
+    document.getElementById('love-minutes').textContent = pad(m);
+    document.getElementById('love-seconds').textContent = pad(s);
+  }
+
+  tick();
+  setInterval(tick, 1000);
+
+  var heartsBox = document.querySelector('.love-anniversary .love-hearts');
+  var glyphs = ['♥', '❤', '💗', '💕'];
+
+  function spawnHeart() {
+    var i = document.createElement('i');
+    i.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+    i.style.left = (Math.random() * 100) + '%';
+    i.style.fontSize = (12 + Math.random() * 18) + 'px';
+    i.style.animationDuration = (6 + Math.random() * 7) + 's';
+    i.style.animationDelay = (Math.random() * 3) + 's';
+    heartsBox.appendChild(i);
+    setTimeout(function () { heartsBox.removeChild(i); }, 16000);
+  }
+
+  for (var k = 0; k < 18; k++) { spawnHeart(); }
+  setInterval(spawnHeart, 900);
+})();
+</script>
