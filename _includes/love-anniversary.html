@@ -1,0 +1,143 @@
+<!-- 恋爱周年纪念：把首页顶部 hero 变成飘心 + 倒计时的动态背景 -->
+<style>
+  body {
+    background-color: #fdf3f5;
+    background-image: linear-gradient(180deg, #f8d3db 0%, #fdf3f5 720px);
+    background-repeat: no-repeat;
+  }
+  .intro-header.love-hero {
+    position: relative;
+    min-height: 430px;
+    background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 55%, #ff9a9e 100%) !important;
+  }
+  .love-hearts {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .love-hearts i {
+    position: absolute;
+    bottom: -40px;
+    font-style: normal;
+    color: rgba(255, 255, 255, .72);
+    animation: loveFall linear infinite;
+  }
+  @keyframes loveFall {
+    0%   { transform: translateY(0) rotate(0deg) scale(1); opacity: 0; }
+    10%  { opacity: .85; }
+    100% { transform: translateY(-105vh) rotate(360deg) scale(.5); opacity: 0; }
+  }
+  .love-hero .site-heading {
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, .32);
+  }
+  .love-names {
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #fff;
+  }
+  .love-heart {
+    display: inline-block;
+    margin: 0 12px;
+    color: #ff2d55;
+    animation: loveBeat 1.2s ease-in-out infinite;
+  }
+  @keyframes loveBeat {
+    0%, 100% { transform: scale(1); }
+    15%      { transform: scale(1.28); }
+    30%      { transform: scale(1); }
+    45%      { transform: scale(1.2); }
+    60%      { transform: scale(1); }
+  }
+  .love-line { margin-top: 10px; font-size: 16px; letter-spacing: 4px; color: #fff; opacity: .95; }
+  .love-count {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .love-item {
+    min-width: 62px;
+    padding: 10px 8px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, .16);
+    border: 1px solid rgba(255, 255, 255, .3);
+  }
+  .love-num {
+    display: block;
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+  .love-unit { display: block; margin-top: 6px; font-size: 12px; letter-spacing: 2px; color: #fff; opacity: .85; }
+  .love-since { margin-top: 13px; font-size: 13px; letter-spacing: 2px; color: #fff; opacity: .9; }
+</style>
+
+<script>
+(function () {
+  function pad(n) { return n < 10 ? '0' + n : n; }
+
+  var header = document.querySelector('.intro-header');
+  if (!header) return;
+  header.classList.add('love-hero');
+
+  var hearts = document.createElement('div');
+  hearts.className = 'love-hearts';
+  header.insertBefore(hearts, header.firstChild);
+
+  var heading = header.querySelector('.site-heading');
+  if (heading) {
+    heading.innerHTML =
+      '<div class="love-names">邓邓 <span class="love-heart">♥</span> 萍萍</div>' +
+      '<div class="love-line">我们在一起已经</div>' +
+      '<div class="love-count">' +
+        '<div class="love-item"><span class="love-num" id="love-days">0</span><span class="love-unit">天</span></div>' +
+        '<div class="love-item"><span class="love-num" id="love-hours">0</span><span class="love-unit">小时</span></div>' +
+        '<div class="love-item"><span class="love-num" id="love-minutes">0</span><span class="love-unit">分</span></div>' +
+        '<div class="love-item"><span class="love-num" id="love-seconds">0</span><span class="love-unit">秒</span></div>' +
+      '</div>' +
+      '<div class="love-since">始于 2025.12.13</div>';
+  }
+
+  var start = new Date('2025-12-13T00:00:00+08:00');
+  function tick() {
+    var ms = Date.now() - start.getTime();
+    if (ms < 0) ms = 0;
+    var d = Math.floor(ms / 86400000);
+    var h = Math.floor((ms % 86400000) / 3600000);
+    var m = Math.floor((ms % 3600000) / 60000);
+    var s = Math.floor((ms % 60000) / 1000);
+    var dd = document.getElementById('love-days');
+    var hh = document.getElementById('love-hours');
+    var mm = document.getElementById('love-minutes');
+    var ss = document.getElementById('love-seconds');
+    if (dd) dd.textContent = d;
+    if (hh) hh.textContent = pad(h);
+    if (mm) mm.textContent = pad(m);
+    if (ss) ss.textContent = pad(s);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  var glyphs = ['♥', '❤', '💗', '💕'];
+  function spawn() {
+    var i = document.createElement('i');
+    i.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+    i.style.left = (Math.random() * 100) + '%';
+    i.style.fontSize = (14 + Math.random() * 20) + 'px';
+    i.style.animationDuration = (6 + Math.random() * 7) + 's';
+    i.style.animationDelay = (Math.random() * 3) + 's';
+    hearts.appendChild(i);
+    setTimeout(function () { if (i.parentNode) i.parentNode.removeChild(i); }, 16000);
+  }
+  for (var k = 0; k < 20; k++) { spawn(); }
+  setInterval(spawn, 800);
+})();
+</script>
