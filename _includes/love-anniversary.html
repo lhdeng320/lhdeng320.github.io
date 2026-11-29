@@ -1,0 +1,983 @@
+{% assign love_photo_sep = "" %}
+<script>
+window.DIARY_PHOTOS = [
+{% for file in site.static_files %}{% if file.path contains 'img/diary2026/' %}{{ love_photo_sep }}{"src":{{ file.path | jsonify }},"name":{{ file.name | jsonify }}}{% assign love_photo_sep = "," %}{% endif %}{% endfor %}
+];
+</script>
+
+<script src="/js/kb-data.js"></script>
+
+<style>
+  :root {
+    --love-paper: #f7f4ef;
+    --love-card: #fffdfa;
+    --love-ink: #1d1d1f;
+    --love-muted: #736e69;
+    --love-rose: #b85c6e;
+    --love-rose-deep: #8e3f50;
+    --love-gold: #b49a6a;
+    --love-line: rgba(29, 29, 31, .10);
+    --love-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  body {
+    background-color: var(--love-paper);
+    font-family: var(--love-font);
+  }
+  body {
+    background-image: none;
+  }
+  .navbar-custom .navbar-brand { font-weight: 400 !important; }
+  .navbar-custom .nav li a { font-weight: 400 !important; }
+  .intro-header.love-hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    margin-bottom: 0 !important;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background:
+      radial-gradient(760px 520px at 14% 18%, rgba(240, 201, 194, .55), transparent 70%),
+      radial-gradient(680px 520px at 86% 8%, rgba(219, 214, 234, .55), transparent 70%),
+      radial-gradient(900px 620px at 50% 108%, rgba(211, 226, 238, .55), transparent 72%),
+      linear-gradient(180deg, #faf7f2 0%, #f6f2ec 100%) !important;
+  }
+  .intro-header.love-hero > .container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding-top: 36px;
+    padding-bottom: 36px;
+  }
+  .love-mesh {
+    position: absolute;
+    inset: -10%;
+    pointer-events: none;
+    filter: blur(70px);
+    opacity: .6;
+    z-index: 0;
+  }
+  .love-mesh span {
+    position: absolute;
+    border-radius: 50%;
+  }
+  .love-mesh .m1 {
+    width: 480px; height: 420px; left: 8%; top: 12%;
+    background: rgba(240, 190, 184, .7);
+    animation: loveFloat1 20s ease-in-out infinite alternate;
+  }
+  .love-mesh .m2 {
+    width: 520px; height: 460px; right: 4%; top: 4%;
+    background: rgba(205, 198, 226, .65);
+    animation: loveFloat2 24s ease-in-out infinite alternate;
+  }
+  .love-mesh .m3 {
+    width: 640px; height: 500px; left: 32%; bottom: -12%;
+    background: rgba(196, 218, 234, .6);
+    animation: loveFloat3 28s ease-in-out infinite alternate;
+  }
+  @keyframes loveFloat1 { from { transform: translate3d(-30px, 20px, 0) scale(1); } to { transform: translate3d(50px, -20px, 0) scale(1.08); } }
+  @keyframes loveFloat2 { from { transform: translate3d(20px, -20px, 0) scale(1.04); } to { transform: translate3d(-40px, 30px, 0) scale(.96); } }
+  @keyframes loveFloat3 { from { transform: translate3d(-20px, 20px, 0) scale(1); } to { transform: translate3d(40px, -30px, 0) scale(1.06); } }
+  .love-grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: .035;
+    z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .love-hero .site-heading {
+    position: relative;
+    padding: 0;
+    text-align: center;
+    text-shadow: none;
+    z-index: 2;
+  }
+  .love-eyebrow {
+    font-size: 10px;
+    letter-spacing: .46em;
+    color: var(--love-gold);
+    margin-bottom: 32px;
+  }
+  .love-names {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    font-family: var(--love-font);
+    font-size: 56px;
+    font-weight: 400;
+    letter-spacing: .04em;
+    color: var(--love-ink);
+  }
+  .love-amp {
+    font-family: var(--love-font);
+    font-size: 38px;
+    font-weight: 400;
+    color: var(--love-rose);
+  }
+  .love-heart {
+    display: inline-block;
+    font-size: 34px;
+    line-height: 1;
+    font-weight: 400;
+    color: var(--love-rose);
+    transform-origin: center;
+    animation: loveHeartBeat .9s ease-in-out infinite, loveHeartColor 3.6s linear infinite;
+  }
+  @keyframes loveHeartBeat {
+    0%, 100% { transform: scale(1); }
+    20%      { transform: scale(1.32); }
+    40%      { transform: scale(1); }
+  }
+  @keyframes loveHeartColor {
+    0%, 24.99%   { color: #b85c6e; }
+    25%, 49.99%  { color: #c9a86a; }
+    50%, 74.99%  { color: #8e3f50; }
+    75%, 100%    { color: #d98ca6; }
+  }
+  .love-rule {
+    width: 110px;
+    height: 1px;
+    margin: 30px auto 26px;
+    background: linear-gradient(90deg, transparent, var(--love-gold), transparent);
+  }
+  .love-label {
+    font-size: 12px;
+    letter-spacing: .32em;
+    color: var(--love-muted);
+    margin-bottom: 20px;
+  }
+  .love-countdown {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 16px;
+  }
+  .love-num {
+    font-family: var(--love-font);
+    font-size: 64px;
+    line-height: 1;
+    font-weight: 400;
+    color: var(--love-ink);
+    letter-spacing: -.03em;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+  .love-num.accent { color: var(--love-rose-deep); }
+  .love-unit {
+    font-size: 12px;
+    letter-spacing: .22em;
+    color: var(--love-muted);
+    margin-left: 8px;
+    font-family: "Microsoft YaHei", sans-serif;
+  }
+  .love-sep {
+    font-family: var(--love-font);
+    color: rgba(180, 154, 106, .65);
+    font-size: 20px;
+    font-weight: 300;
+    transform: translateY(-12px);
+  }
+  .love-since {
+    margin-top: 22px;
+    font-size: 11px;
+    letter-spacing: .32em;
+    color: var(--love-muted);
+  }
+  .love-search {
+    width: min(660px, 100%);
+    margin: 44px auto 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px 10px 22px;
+    background: rgba(255, 253, 250, .86);
+    border: 1px solid rgba(29, 29, 31, .08);
+    border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(80, 60, 55, .12), inset 0 1px 0 rgba(255, 255, 255, .9);
+    backdrop-filter: blur(16px);
+    text-align: left;
+  }
+  .love-search-icon {
+    width: 20px;
+    height: 20px;
+    color: #9a9490;
+    flex: none;
+  }
+  .love-search-input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 15px;
+    color: var(--love-ink);
+    padding: 12px 0;
+  }
+  .love-search-input::placeholder { color: #a9a29c; letter-spacing: .04em; }
+  .love-search-btn {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border: none;
+    border-radius: 12px;
+    background: var(--love-ink);
+    color: #fff;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(29, 29, 31, .18);
+  }
+  .love-chips {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 18px;
+  }
+  .love-chip {
+    font-size: 12px;
+    color: var(--love-muted);
+    letter-spacing: .06em;
+    border: 1px solid rgba(29, 29, 31, .09);
+    border-radius: 999px;
+    padding: 7px 14px;
+    background: rgba(255, 253, 250, .62);
+    cursor: pointer;
+  }
+  .love-chip:hover { border-color: rgba(184, 92, 110, .35); color: var(--love-rose-deep); }
+  .love-hint {
+    min-height: 16px;
+    margin-top: 12px;
+    font-size: 11px;
+    letter-spacing: .12em;
+    color: var(--love-muted);
+    opacity: .8;
+  }
+  .love-scroll {
+    position: relative;
+    width: max-content;
+    margin: 40px auto 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    font-size: 10px;
+    letter-spacing: .32em;
+    color: #a39b94;
+  }
+  .love-scroll span:last-child {
+    width: 1px;
+    height: 36px;
+    background: linear-gradient(var(--love-gold), transparent);
+  }
+  .love-search-results {
+    display: none;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 34px 16px 0;
+    text-align: left;
+  }
+  .love-search-results.open { display: block; }
+  .love-kb-images {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .love-kb-image {
+    flex: 1 1 240px;
+    max-width: 320px;
+    background: var(--love-card);
+    border: 1px solid var(--love-line);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 14px 34px rgba(50, 40, 35, .10);
+    color: var(--love-muted);
+    text-decoration: none;
+  }
+  .love-kb-image img {
+    display: block;
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+  .love-kb-image-title {
+    padding: 10px 13px;
+    font-size: 12px;
+    letter-spacing: .06em;
+  }
+  .love-kb-card {
+    background: var(--love-card);
+    border: 1px solid var(--love-line);
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(50, 40, 35, .07);
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .love-kb-title {
+    font-size: 12px;
+    color: #a8854c;
+    margin-bottom: 7px;
+    letter-spacing: .08em;
+  }
+  .love-kb-snippet {
+    font-size: 14px;
+    line-height: 1.85;
+    color: #4a4643;
+  }
+  .love-kb-snippet mark {
+    background: #f2dfe2;
+    color: var(--love-rose-deep);
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+  .love-kb-thumb {
+    float: right;
+    width: 132px;
+    margin: 0 0 8px 14px;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .love-kb-thumb img { display: block; width: 100%; }
+  .love-kb-empty,
+  .love-empty {
+    background: rgba(255, 253, 250, .85);
+    border: 1px solid var(--love-line);
+    border-radius: 14px;
+    padding: 16px 18px;
+    color: var(--love-muted);
+    font-size: 14px;
+  }
+  .love-gallery,
+  .love-timeline-section {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 72px 48px 0;
+  }
+  .love-section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 28px;
+  }
+  .love-section-sub {
+    font-size: 10px;
+    letter-spacing: .32em;
+    color: #a8854c;
+    margin-bottom: 10px;
+  }
+  .love-section-title {
+    font-family: var(--love-font);
+    font-size: 30px;
+    font-weight: 400;
+    letter-spacing: .02em;
+    color: var(--love-ink);
+  }
+  .love-films {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr 1fr;
+    grid-template-rows: 205px 205px;
+    gap: 16px;
+  }
+  .love-films.few {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-rows: 240px;
+  }
+  .love-film {
+    position: relative;
+    display: block;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #ddd;
+    box-shadow: 0 16px 40px rgba(50, 40, 35, .12);
+    text-decoration: none;
+  }
+  .love-film.large { grid-row: span 2; }
+  .love-film.wide { grid-column: span 2; }
+  .love-film img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .6s ease;
+  }
+  .love-film:hover img { transform: scale(1.03); }
+  .love-film .cap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 34px 16px 14px;
+    background: linear-gradient(transparent, rgba(20, 18, 18, .62));
+    color: #fff;
+    font-size: 12px;
+    letter-spacing: .1em;
+    display: flex;
+    justify-content: space-between;
+  }
+  .love-timeline-section { padding-top: 70px; }
+  .love-timeline {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 24px;
+  }
+  .love-tl-date {
+    font-size: 12px;
+    letter-spacing: .18em;
+    color: #a8854c;
+    padding-top: 4px;
+  }
+  .love-tl-entry {
+    border-bottom: 1px solid var(--love-line);
+    padding-bottom: 22px;
+    margin-bottom: 22px;
+  }
+  .love-tl-entry h3 {
+    font-family: var(--love-font);
+    font-size: 20px;
+    font-weight: 400;
+    margin: 0 0 8px;
+    color: var(--love-ink);
+  }
+  .love-tl-entry p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--love-muted);
+  }
+  .love-fold-wrap {
+    text-align: center;
+    padding: 18px 0 50px;
+  }
+  .love-year-note {
+    text-align: center;
+    padding: 18px 0 2px;
+    font-size: 14px;
+    letter-spacing: .08em;
+    color: var(--love-muted);
+  }
+  .love-blog-toggle {
+    padding: 11px 24px;
+    border: 1px solid rgba(29, 29, 31, .14);
+    border-radius: 999px;
+    background: rgba(255, 253, 250, .72);
+    color: var(--love-muted);
+    font-size: 13px;
+    letter-spacing: .14em;
+    cursor: pointer;
+  }
+  .love-blog-toggle:hover { border-color: rgba(184, 92, 110, .35); color: var(--love-rose-deep); }
+  .love-home-collapsed { display: none !important; }
+  .love-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(15, 14, 14, .86);
+    backdrop-filter: blur(8px);
+    align-items: center;
+    justify-content: center;
+    padding: 36px;
+    cursor: zoom-out;
+  }
+  .love-lightbox.open { display: flex; }
+  .love-lightbox img {
+    max-width: 92vw;
+    max-height: 90vh;
+    border-radius: 14px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
+  }
+  @media (max-width: 900px) {
+    .love-gallery,
+    .love-timeline-section { padding-left: 24px; padding-right: 24px; }
+    .love-films {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 200px 200px;
+    }
+    .love-film.large { grid-row: span 2; }
+    .love-film.wide { grid-column: span 1; }
+    .love-names { font-size: 48px; }
+    .love-num { font-size: 54px; }
+    .love-countdown { gap: 10px; }
+  }
+  @media (max-width: 560px) {
+    .love-names { font-size: 38px; gap: 14px; }
+    .love-amp { font-size: 26px; }
+    .love-num { font-size: 42px; }
+    .love-unit { font-size: 10px; letter-spacing: .14em; margin-left: 4px; }
+    .love-sep { font-size: 16px; transform: translateY(-9px); }
+    .love-films { grid-template-columns: 1fr; grid-template-rows: none; }
+    .love-film.large,
+    .love-film.wide { grid-row: auto; grid-column: auto; }
+    .love-film { height: 230px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .love-mesh span { animation: none; }
+    .love-film img { transition: none; }
+  }
+</style>
+
+<script>
+(function () {
+  function escapeHtml(value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+
+  function normalizeQuery(text) {
+    return String(text || '')
+      .replace(/(\d{1,2})\s*[.\-/·]\s*(\d{1,2})/g, '$1月$2日')
+      .replace(/(\d{1,2})\s*月\s*(\d{1,2})\s*日?/g, '$1月$2日');
+  }
+
+  function buildTerms(query) {
+    var q = normalizeQuery(query).toLowerCase();
+    var compact = q.replace(/[\s，。；：、,.!?！？；:]+/g, '');
+    var terms = [];
+    if (compact) terms.push(compact);
+    for (var i = 0; i < compact.length - 1; i++) terms.push(compact.substr(i, 2));
+    q.split(/[\s，。；：、,.!?！？；:]+/).forEach(function (t) {
+      if (t) terms.push(t);
+    });
+    var seen = {};
+    return terms.filter(function (t) {
+      if (t.length < 2 || seen[t]) return false;
+      seen[t] = 1;
+      return true;
+    });
+  }
+
+  function searchKB(query) {
+    var kb = window.LOVE_KB;
+    if (!kb || !kb.docs) return [];
+    var terms = buildTerms(query);
+    var compact = normalizeQuery(query).toLowerCase().replace(/[\s，。；：、,.!?！？；:]+/g, '');
+    var hits = [];
+    kb.docs.forEach(function (doc) {
+      (doc.chunks || []).forEach(function (chunk) {
+        var text = chunk.text.toLowerCase();
+        var score = 0;
+        var pos = -1;
+        var term = '';
+        terms.forEach(function (t) {
+          var idx = text.indexOf(t);
+          if (idx >= 0) {
+            var count = 0;
+            var p = idx;
+            while (p >= 0) {
+              count++;
+              p = text.indexOf(t, p + t.length);
+            }
+            score += count * t.length;
+            if (pos < 0 || idx < pos) {
+              pos = idx;
+              term = t;
+            }
+          }
+        });
+        if (compact && text.indexOf(compact) >= 0) score += compact.length * 4;
+        if (score > 0) {
+          hits.push({ doc: doc, chunk: chunk, score: score, pos: pos, term: term, terms: terms });
+        }
+      });
+    });
+    hits.sort(function (a, b) { return b.score - a.score; });
+    return hits.slice(0, 5);
+  }
+
+  function highlight(text, terms) {
+    var safe = escapeHtml(text);
+    var parts = (terms || []).filter(function (t) { return t.length >= 2; })
+      .sort(function (a, b) { return b.length - a.length; })
+      .map(function (t) { return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); });
+    if (!parts.length) return safe;
+    try {
+      return safe.replace(new RegExp('(' + parts.join('|') + ')', 'gi'), '<mark>$1</mark>');
+    } catch (err) {
+      return safe;
+    }
+  }
+
+  function snippetOf(text, pos, term) {
+    if (pos < 0) pos = 0;
+    var start = Math.max(0, pos - 70);
+    var end = Math.min(text.length, pos + (term ? term.length : 0) + 160);
+    var s = text.slice(start, end);
+    if (start > 0) s = '…' + s;
+    if (end < text.length) s = s + '…';
+    return s;
+  }
+
+  function normalizePhotoSrc(src) {
+    return src && src.charAt(0) === '/' ? src : '/' + String(src || '');
+  }
+
+  function buildPhotoList() {
+    var raw = window.DIARY_PHOTOS || [];
+    var metaBySrc = {};
+    var kb = window.LOVE_KB;
+    if (kb && kb.docs) {
+      kb.docs.forEach(function (doc) {
+        (doc.images || []).forEach(function (img) {
+          metaBySrc[img.src.split('/').pop()] = img;
+        });
+      });
+    }
+    var photos = [];
+    raw.forEach(function (p) {
+      if (!/\.(jpe?g|png|webp|gif)$/i.test(p.name)) return;
+      if (/^page\d+_/i.test(p.name)) return;
+      if (p.name === '.gitkeep') return;
+      var base = p.name.replace(/\.[^.]+$/, '');
+      var m = base.match(/^(\d{4})[-_.]?(\d{2})[-_.]?(\d{2})/);
+      var parsedDate = m ? m[1] + '-' + m[2] + '-' + m[3] : '';
+      var parsedTitle = m ? base.slice(m[0].length).replace(/^[-_.\s]+/, '') : base;
+      var meta = metaBySrc[p.name];
+      photos.push({
+        src: normalizePhotoSrc(p.src),
+        name: p.name,
+        date: meta && meta.date ? meta.date : parsedDate,
+        title: meta && meta.title ? meta.title : (parsedTitle || '回忆'),
+        desc: meta && meta.desc ? meta.desc : '',
+        tags: meta && meta.tags ? meta.tags : []
+      });
+    });
+    photos.sort(function (a, b) {
+      if (a.date && b.date) return a.date < b.date ? 1 : -1;
+      if (a.date) return -1;
+      if (b.date) return 1;
+      return a.name < b.name ? 1 : -1;
+    });
+    return photos;
+  }
+
+  function imageForPage(page, photos) {
+    var kb = window.LOVE_KB;
+    if (!kb || !kb.docs) return null;
+    for (var i = 0; i < kb.docs.length; i++) {
+      var imgs = kb.docs[i].images || [];
+      for (var j = 0; j < imgs.length; j++) {
+        if (imgs[j].page === page) {
+          for (var k = 0; k < photos.length; k++) {
+            if (photos[k].src.indexOf(imgs[j].src.split('/').pop()) >= 0) return photos[k];
+          }
+          return imgs[j];
+        }
+      }
+    }
+    return null;
+  }
+
+  function searchImages(query, photos) {
+    var terms = buildTerms(query);
+    var results = [];
+    (photos || []).forEach(function (photo) {
+      var text = (photo.title + ' ' + photo.desc + ' ' + (photo.tags || []).join(' ') + ' ' + photo.name).toLowerCase();
+      var score = 0;
+      terms.forEach(function (t) {
+        if (text.indexOf(t) >= 0) score += t.length * 2;
+      });
+      if (score > 0) results.push({ photo: photo, score: score });
+    });
+    results.sort(function (a, b) { return b.score - a.score; });
+    return results.slice(0, 4);
+  }
+
+  function buildHero() {
+    var header = document.querySelector('.intro-header');
+    if (!header) return null;
+    header.classList.add('love-hero');
+
+    var grain = document.createElement('div');
+    grain.className = 'love-grain';
+    header.insertBefore(grain, header.firstChild);
+
+    var mesh = document.createElement('div');
+    mesh.className = 'love-mesh';
+    mesh.innerHTML = '<span class="m1"></span><span class="m2"></span><span class="m3"></span>';
+    header.insertBefore(mesh, grain);
+
+    var heading = header.querySelector('.site-heading');
+    if (heading) {
+      heading.innerHTML =
+        '<div class="love-eyebrow">OUR LITTLE UNIVERSE · <span class="love-year">' + new Date().getFullYear() + '</span></div>' +
+        '<div class="love-names">邓邓 <span class="love-heart" aria-hidden="true">♥</span> 萍萍</div>' +
+        '<div class="love-rule"></div>' +
+        '<div class="love-label">我们在一起已经</div>' +
+        '<div class="love-countdown">' +
+          '<span><span class="love-num accent" id="love-days">0</span><span class="love-unit">天</span></span>' +
+          '<span class="love-sep">/</span>' +
+          '<span><span class="love-num" id="love-hours">0</span><span class="love-unit">时</span></span>' +
+          '<span class="love-sep">/</span>' +
+          '<span><span class="love-num" id="love-minutes">0</span><span class="love-unit">分</span></span>' +
+          '<span class="love-sep">/</span>' +
+          '<span><span class="love-num" id="love-seconds">0</span><span class="love-unit">秒</span></span>' +
+        '</div>' +
+        '<div class="love-since">SINCE 12.13.2025</div>' +
+        '<form class="love-search" id="love-search-form">' +
+          '<svg class="love-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">' +
+            '<circle cx="11" cy="11" r="7"></circle>' +
+            '<line x1="16.5" y1="16.5" x2="21" y2="21"></line>' +
+          '</svg>' +
+          '<input id="love-search-input" class="love-search-input" type="text" placeholder="搜索我们的回忆：除夕、南京、凤凰传奇…" autocomplete="off">' +
+          '<button type="submit" class="love-search-btn" aria-label="搜索">→</button>' +
+        '</form>' +
+        '<div class="love-chips">' +
+          '<button type="button" class="love-chip" data-q="2.16 除夕">2.16 除夕</button>' +
+          '<button type="button" class="love-chip" data-q="南京">南京</button>' +
+          '<button type="button" class="love-chip" data-q="凤凰传奇">凤凰传奇</button>' +
+          '<button type="button" class="love-chip" data-q="生日蛋糕">生日蛋糕</button>' +
+        '</div>' +
+        '<div class="love-hint" id="love-search-hint">知识库</div>';
+    }
+    if (heading) {
+      var scrollEl = document.createElement('div');
+      scrollEl.className = 'love-scroll';
+      scrollEl.innerHTML = '<span>SCROLL</span><span></span>';
+      heading.appendChild(scrollEl);
+    }
+    return header;
+  }
+
+  function renderGallery(photos) {
+    var box = document.getElementById('love-films');
+    if (!box) return;
+    if (!photos.length) {
+      box.innerHTML = '<div class="love-empty">还没有照片。把照片上传到 img/diary2026，重新构建后就会自动出现在这里。</div>';
+      return;
+    }
+    var today = new Date();
+    var dayIndex = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / 86400000);
+    var feature = photos[dayIndex % photos.length];
+    var rest = photos.filter(function (p) { return p !== feature; }).slice(0, 3);
+    var ordered = [feature].concat(rest);
+    box.className = 'love-films' + (ordered.length < 4 ? ' few' : '');
+    var html = '';
+    ordered.forEach(function (p, i) {
+      var cls = 'love-film';
+      if (i === 0 && ordered.length >= 4) cls += ' large';
+      if (i === 3 && ordered.length >= 4) cls += ' wide';
+      html += '<a class="' + cls + '" href="' + p.src + '" data-full="' + p.src + '">' +
+        '<img src="' + p.src + '" alt="' + escapeHtml(p.title) + '" loading="lazy">' +
+        '<div class="cap"><span>' + escapeHtml(p.title) + '</span><span>' + pad(i + 1) + '</span></div>' +
+        '</a>';
+    });
+    box.innerHTML = html;
+  }
+
+  function renderTimeline() {
+    var box = document.getElementById('love-timeline-list');
+    if (!box) return;
+    var chunks = [];
+    var kb = window.LOVE_KB;
+    if (kb && kb.docs) {
+      kb.docs.forEach(function (doc) {
+        if (doc.id === 'diary-2026') chunks = doc.chunks || [];
+      });
+    }
+    var entries = [];
+    chunks.forEach(function (chunk) {
+      var m = String(chunk.text || '').match(/^(\d{1,2})月(\d{1,2})日\s*(.*)$/);
+      if (!m) return;
+      entries.push({ month: +m[1], day: +m[2], text: m[3] });
+    });
+    entries.sort(function (a, b) {
+      return (b.month * 100 + b.day) - (a.month * 100 + a.day);
+    });
+    var fallback = [
+      { month: 11, day: 16, text: '祝你找到一种生活，一种你愿意为之忍耐，也甘之如饴的生活。' },
+      { month: 10, day: 31, text: '早上跟萍萍出发去秦岭野生动物园，看到了好多动物，鸭脖好好吃。' },
+      { month: 9, day: 8, text: '和徐泽乾一起去恭王府和雍和宫，在恭王府给萍萍买了个漂亮的紫色小镜子。' }
+    ];
+    var list = entries.length ? entries.slice(0, 3) : fallback;
+    var html = '';
+    list.forEach(function (entry) {
+      var parts = String(entry.text).split(/[，。；]/);
+      var title = parts[0] || entry.text;
+      var rest = String(entry.text).slice(title.length).replace(/^[，。；]\s*/, '');
+      html += '<div class="love-tl-date">' + pad(entry.month) + '.' + pad(entry.day) + '</div>' +
+        '<div class="love-tl-entry"><h3>' + escapeHtml(title) + '</h3><p>' + escapeHtml(rest || entry.text) + '</p></div>';
+    });
+    box.innerHTML = html;
+  }
+
+  function openLightbox(src) {
+    var box = document.getElementById('love-lightbox');
+    if (!box) return;
+    box.querySelector('img').src = src;
+    box.classList.add('open');
+  }
+
+  function renderResults(query, photos, resultsPanel) {
+    var hits = searchKB(query);
+    var imageHits = searchImages(query, photos);
+    if (!hits.length && !imageHits.length) {
+      resultsPanel.innerHTML = '<div class="love-kb-empty">没有找到相关内容，试试更短的关键词，比如“锁相环”“2.16”“南京”。</div>';
+      resultsPanel.classList.add('open');
+      resultsPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    var html = '';
+    if (imageHits.length) {
+      html += '<div class="love-kb-images">';
+      imageHits.forEach(function (hit) {
+        html += '<a class="love-kb-image" href="' + hit.photo.src + '" data-full="' + hit.photo.src + '">' +
+          '<img src="' + hit.photo.src + '" alt="' + escapeHtml(hit.photo.title) + '" loading="lazy">' +
+          '<div class="love-kb-image-title">' + escapeHtml(hit.photo.title) + (hit.photo.date ? ' · ' + hit.photo.date : '') + '</div>' +
+          '</a>';
+      });
+      html += '</div>';
+    }
+    hits.forEach(function (hit) {
+      var snip = snippetOf(hit.chunk.text, hit.pos, hit.term);
+      var img = imageForPage(hit.chunk.page, photos);
+      html += '<div class="love-kb-card">' +
+        '<div class="love-kb-title">' + escapeHtml(hit.doc.title) + ' · 第 ' + hit.chunk.page + ' 页</div>' +
+        (img ? '<a class="love-kb-thumb" href="' + img.src + '" data-full="' + img.src + '"><img src="' + img.src + '" alt="' + escapeHtml(img.title) + '" loading="lazy"></a>' : '') +
+        '<div class="love-kb-snippet">' + highlight(snip, hit.terms) + '</div>' +
+        '</div>';
+    });
+    resultsPanel.innerHTML = html;
+    resultsPanel.classList.add('open');
+    resultsPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  var header = buildHero();
+  if (!header) return;
+
+  var resultsPanel = document.createElement('div');
+  resultsPanel.className = 'love-search-results';
+  resultsPanel.id = 'love-search-results';
+  header.insertAdjacentElement('afterend', resultsPanel);
+
+  var gallery = document.createElement('section');
+  gallery.className = 'love-gallery';
+  gallery.innerHTML =
+    '<div class="love-section-head"><div><div class="love-section-sub">SELECTED MOMENTS</div><div class="love-section-title">精选瞬间</div></div></div>' +
+    '<div class="love-films" id="love-films"></div>';
+  resultsPanel.insertAdjacentElement('afterend', gallery);
+
+  var timelineSection = document.createElement('section');
+  timelineSection.className = 'love-timeline-section';
+  timelineSection.innerHTML =
+    '<div class="love-section-head"><div><div class="love-section-sub">OUR STORY</div><div class="love-section-title">最近记录</div></div></div>' +
+    '<div class="love-timeline" id="love-timeline-list"></div>' +
+    '<div class="love-year-note">从这里开始，记录我们的 <span class="love-year">' + new Date().getFullYear() + '</span>。</div>' +
+    '<div class="love-fold-wrap"><button type="button" class="love-blog-toggle" id="love-blog-toggle">展开全部博客内容 ↓</button></div>';
+  gallery.insertAdjacentElement('afterend', timelineSection);
+
+  var lightbox = document.createElement('div');
+  lightbox.className = 'love-lightbox';
+  lightbox.id = 'love-lightbox';
+  lightbox.innerHTML = '<img alt="">';
+  document.body.appendChild(lightbox);
+
+  var postlist = document.querySelector('.postlist-container');
+  var homeContent = postlist ? postlist.closest('.container') : null;
+  if (homeContent) homeContent.classList.add('love-home-collapsed');
+
+  var photos = buildPhotoList();
+  renderGallery(photos);
+  renderTimeline();
+
+  function updateYear() {
+    var year = String(new Date().getFullYear());
+    document.querySelectorAll('.love-year').forEach(function (el) {
+      el.textContent = year;
+    });
+  }
+
+  function updateKbHint() {
+    var hintEl = document.getElementById('love-search-hint');
+    if (!hintEl) return;
+    var titles = [];
+    if (window.LOVE_KB && window.LOVE_KB.docs) {
+      window.LOVE_KB.docs.forEach(function (doc) {
+        var title = doc.title || '';
+        if (!title) return;
+        if (title.indexOf('DDS') >= 0) title = 'DDS 论文';
+        titles.push(title);
+      });
+    }
+    hintEl.textContent = titles.length ? '知识库：' + titles.join('、') : '知识库';
+  }
+
+  updateYear();
+  updateKbHint();
+  setInterval(updateYear, 60000);
+
+  var start = new Date('2025-12-13T00:00:00+08:00');
+  function tick() {
+    var ms = Date.now() - start.getTime();
+    if (ms < 0) ms = 0;
+    var d = Math.floor(ms / 86400000);
+    var h = Math.floor((ms % 86400000) / 3600000);
+    var m = Math.floor((ms % 3600000) / 60000);
+    var s = Math.floor((ms % 60000) / 1000);
+    var dd = document.getElementById('love-days');
+    var hh = document.getElementById('love-hours');
+    var mm = document.getElementById('love-minutes');
+    var ss = document.getElementById('love-seconds');
+    if (dd) dd.textContent = d;
+    if (hh) hh.textContent = pad(h);
+    if (mm) mm.textContent = pad(m);
+    if (ss) ss.textContent = pad(s);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  var searchForm = document.getElementById('love-search-form');
+  var hint = document.getElementById('love-search-hint');
+  if (searchForm) {
+    searchForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var input = document.getElementById('love-search-input');
+      var q = input ? input.value.trim() : '';
+      if (!q) return;
+      if (hint) hint.textContent = '已检索「' + q + '」';
+      renderResults(q, photos, resultsPanel);
+    });
+  }
+
+  document.querySelectorAll('.love-chip').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var input = document.getElementById('love-search-input');
+      var q = chip.getAttribute('data-q') || '';
+      if (input) input.value = q;
+      if (hint) hint.textContent = '已检索「' + q + '」';
+      renderResults(q, photos, resultsPanel);
+    });
+  });
+
+  document.addEventListener('click', function (e) {
+    var target = e.target.closest ? e.target.closest('[data-full]') : null;
+    if (target) {
+      e.preventDefault();
+      openLightbox(target.getAttribute('data-full'));
+    }
+  });
+  lightbox.addEventListener('click', function () {
+    lightbox.classList.remove('open');
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') lightbox.classList.remove('open');
+  });
+
+  var blogToggle = document.getElementById('love-blog-toggle');
+  if (blogToggle && homeContent) {
+    blogToggle.addEventListener('click', function () {
+      var collapsed = homeContent.classList.toggle('love-home-collapsed');
+      blogToggle.textContent = collapsed ? '展开全部博客内容 ↓' : '收起博客内容 ↑';
+      if (!collapsed) homeContent.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+})();
+</script>
