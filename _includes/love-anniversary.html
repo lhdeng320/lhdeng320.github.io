@@ -1,0 +1,402 @@
+<!-- 恋爱周年纪念：把首页顶部 hero 变成飘心 + 倒计时的动态背景 -->
+<script src="/js/kb-data.js"></script>
+<style>
+  body {
+    background-color: #fde8ee;
+    background-image: linear-gradient(180deg, #fde8ee 0%, #fff2f5 700px);
+    background-repeat: no-repeat;
+  }
+  .intro-header.love-hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    margin-bottom: 0 !important;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(180deg, #ff758c 0%, #ff7eb3 45%, #f9becb 78%, #fde8ee 100%) !important;
+  }
+  .intro-header.love-hero > .container { width: 100%; }
+  .love-hero .site-heading { padding: 80px 0 60px; }
+  .love-hearts {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .love-hearts i {
+    position: absolute;
+    bottom: -40px;
+    font-style: normal;
+    color: rgba(255, 255, 255, .72);
+    animation: loveFall linear infinite;
+  }
+  @keyframes loveFall {
+    0%   { transform: translateY(0) rotate(0deg) scale(1); opacity: 0; }
+    10%  { opacity: .85; }
+    100% { transform: translateY(-105vh) rotate(360deg) scale(.5); opacity: 0; }
+  }
+  .love-hero .site-heading {
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, .32);
+  }
+  .love-names {
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #fff;
+  }
+  .love-heart {
+    display: inline-block;
+    margin: 0 12px;
+    color: #ff2d55;
+    animation: loveBeat 1.2s ease-in-out infinite;
+  }
+  @keyframes loveBeat {
+    0%, 100% { transform: scale(1); }
+    15%      { transform: scale(1.28); }
+    30%      { transform: scale(1); }
+    45%      { transform: scale(1.2); }
+    60%      { transform: scale(1); }
+  }
+  .love-line { margin-top: 10px; font-size: 16px; letter-spacing: 4px; color: #fff; opacity: .95; }
+  .love-count {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .love-item {
+    min-width: 62px;
+    padding: 10px 8px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, .16);
+    border: 1px solid rgba(255, 255, 255, .3);
+  }
+  .love-num {
+    display: block;
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+  .love-unit { display: block; margin-top: 6px; font-size: 12px; letter-spacing: 2px; color: #fff; opacity: .85; }
+  .love-since { margin-top: 13px; font-size: 13px; letter-spacing: 2px; color: #fff; opacity: .9; }
+  .love-search {
+    display: flex;
+    align-items: center;
+    max-width: 560px;
+    margin: 22px auto 0;
+    padding: 6px 6px 6px 20px;
+    border-radius: 28px;
+    background: rgba(255, 255, 255, .94);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .14);
+    text-align: left;
+  }
+  .love-search-input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 15px;
+    color: #333;
+  }
+  .love-search-input::placeholder { color: #9a9a9a; }
+  .love-search-btn {
+    width: 42px;
+    height: 42px;
+    margin-left: 8px;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff6a95, #ff4f80);
+    color: #fff;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .love-search-btn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 6px 16px rgba(255, 79, 128, .35);
+  }
+  .love-search-hint {
+    min-height: 18px;
+    margin-top: 8px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #fff;
+    opacity: .85;
+  }
+  .love-search-results {
+    display: none;
+    max-width: 760px;
+    margin: 18px auto 0;
+    padding: 0 16px;
+    text-align: left;
+  }
+  .love-search-results.open { display: block; }
+  .love-kb-card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(180, 90, 120, .12);
+    padding: 14px 18px;
+    margin-bottom: 12px;
+  }
+  .love-kb-title {
+    font-size: 13px;
+    color: #b5647c;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+  }
+  .love-kb-snippet {
+    font-size: 14px;
+    line-height: 1.75;
+    color: #444;
+  }
+  .love-kb-snippet mark {
+    background: #ffe0e8;
+    color: #c2185b;
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+  .love-kb-empty {
+    background: rgba(255, 255, 255, .9);
+    border-radius: 14px;
+    padding: 14px 18px;
+    color: #98606f;
+    font-size: 14px;
+  }
+  .love-blog-toggle {
+    margin-top: 18px;
+    padding: 9px 20px;
+    border: 1px solid rgba(255, 255, 255, .6);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .14);
+    color: #fff;
+    font-size: 14px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+  }
+  .love-blog-toggle:hover {
+    background: rgba(255, 255, 255, .24);
+    transform: translateY(-1px);
+  }
+  .love-home-collapsed { display: none !important; }
+</style>
+
+<script>
+(function () {
+  function pad(n) { return n < 10 ? '0' + n : n; }
+
+  var header = document.querySelector('.intro-header');
+  if (!header) return;
+  header.classList.add('love-hero');
+
+  var hearts = document.createElement('div');
+  hearts.className = 'love-hearts';
+  header.insertBefore(hearts, header.firstChild);
+
+  var postlist = document.querySelector('.postlist-container');
+  var homeContent = postlist ? postlist.closest('.container') : null;
+  if (homeContent) homeContent.classList.add('love-home-collapsed');
+
+  var heading = header.querySelector('.site-heading');
+  if (heading) {
+    heading.innerHTML =
+      '<div class="love-names">邓邓 <span class="love-heart">♥</span> 萍萍</div>' +
+      '<div class="love-line">我们在一起已经</div>' +
+      '<div class="love-count">' +
+        '<div class="love-item"><span class="love-num" id="love-days">0</span><span class="love-unit">天</span></div>' +
+        '<div class="love-item"><span class="love-num" id="love-hours">0</span><span class="love-unit">小时</span></div>' +
+        '<div class="love-item"><span class="love-num" id="love-minutes">0</span><span class="love-unit">分</span></div>' +
+        '<div class="love-item"><span class="love-num" id="love-seconds">0</span><span class="love-unit">秒</span></div>' +
+      '</div>' +
+      '<div class="love-since">始于 2025.12.13</div>' +
+      '<form class="love-search" id="love-search-form">' +
+        '<input type="text" id="love-search-input" class="love-search-input" placeholder="搜索知识库：锁相环、DDS、国产化…" autocomplete="off">' +
+        '<button type="submit" class="love-search-btn" aria-label="提问">→</button>' +
+      '</form>' +
+      '<div class="love-search-hint" id="love-search-hint">当前知识库：激光陀螺机抖控制 DDS 论文 · 6 页</div>' +
+      '<button type="button" class="love-blog-toggle" id="love-blog-toggle">展开博客内容 ↓</button>';
+  }
+
+  var resultsPanel = document.createElement('div');
+  resultsPanel.className = 'love-search-results';
+  resultsPanel.id = 'love-search-results';
+  header.insertAdjacentElement('afterend', resultsPanel);
+
+  function buildTerms(query) {
+    var q = query.toLowerCase();
+    var compact = q.replace(/[\s，。；：、,.!?！？；:]+/g, '');
+    var terms = [];
+    if (compact) terms.push(compact);
+    for (var i = 0; i < compact.length - 1; i++) {
+      terms.push(compact.substr(i, 2));
+    }
+    q.split(/[\s，。；：、,.!?！？；:]+/).forEach(function (t) {
+      if (t) terms.push(t);
+    });
+    var seen = {};
+    return terms.filter(function (t) {
+      if (t.length < 2 || seen[t]) return false;
+      seen[t] = 1;
+      return true;
+    });
+  }
+
+  function searchKB(query) {
+    var kb = window.LOVE_KB;
+    if (!kb || !kb.docs) return [];
+    var terms = buildTerms(query);
+    var compact = query.toLowerCase().replace(/[\s，。；：、,.!?！？；:]+/g, '');
+    var hits = [];
+    kb.docs.forEach(function (doc) {
+      doc.chunks.forEach(function (chunk) {
+        var text = chunk.text.toLowerCase();
+        var score = 0;
+        var pos = -1;
+        var term = '';
+        terms.forEach(function (t) {
+          var idx = text.indexOf(t);
+          if (idx >= 0) {
+            var count = 0;
+            var p = idx;
+            while (p >= 0) {
+              count++;
+              p = text.indexOf(t, p + t.length);
+            }
+            score += count * t.length;
+            if (pos < 0 || idx < pos) {
+              pos = idx;
+              term = t;
+            }
+          }
+        });
+        if (compact && text.indexOf(compact) >= 0) score += compact.length * 4;
+        if (score > 0) {
+          hits.push({ doc: doc, chunk: chunk, score: score, pos: pos, term: term, terms: terms });
+        }
+      });
+    });
+    hits.sort(function (a, b) { return b.score - a.score; });
+    return hits.slice(0, 5);
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function highlight(text, terms) {
+    var safe = escapeHtml(text);
+    var parts = terms.filter(function (t) { return t.length >= 2; })
+      .sort(function (a, b) { return b.length - a.length; })
+      .map(function (t) { return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); });
+    if (!parts.length) return safe;
+    try {
+      return safe.replace(new RegExp('(' + parts.join('|') + ')', 'gi'), '<mark>$1</mark>');
+    } catch (err) {
+      return safe;
+    }
+  }
+
+  function snippetOf(text, pos, term) {
+    if (pos < 0) pos = 0;
+    var start = Math.max(0, pos - 60);
+    var end = Math.min(text.length, pos + (term ? term.length : 0) + 140);
+    var s = text.slice(start, end);
+    if (start > 0) s = '…' + s;
+    if (end < text.length) s = s + '…';
+    return s;
+  }
+
+  function renderResults(query) {
+    var hits = searchKB(query);
+    if (!hits.length) {
+      resultsPanel.innerHTML = '<div class="love-kb-empty">没有找到相关内容，试试更短的关键词，比如“锁相环”或“国产化”。</div>';
+      resultsPanel.classList.add('open');
+      resultsPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    var html = '';
+    hits.forEach(function (hit) {
+      var snip = snippetOf(hit.chunk.text, hit.pos, hit.term);
+      html += '<div class="love-kb-card">' +
+        '<div class="love-kb-title">' + escapeHtml(hit.doc.title) + ' · 第 ' + hit.chunk.page + ' 页</div>' +
+        '<div class="love-kb-snippet">' + highlight(snip, hit.terms) + '</div>' +
+        '</div>';
+    });
+    resultsPanel.innerHTML = html;
+    resultsPanel.classList.add('open');
+    resultsPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  var searchForm = document.getElementById('love-search-form');
+  if (searchForm) {
+    searchForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var input = document.getElementById('love-search-input');
+      var hint = document.getElementById('love-search-hint');
+      var q = input ? input.value.trim() : '';
+      if (!q) return;
+      if (hint) hint.textContent = '正在检索「' + q + '」';
+      if (window.LOVE_KB) {
+        renderResults(q);
+        if (hint) hint.textContent = '已检索「' + q + '」';
+      } else {
+        window.open('https://chat.deepseek.com/', '_blank', 'noopener');
+      }
+    });
+  }
+
+  var blogToggle = document.getElementById('love-blog-toggle');
+  if (blogToggle && homeContent) {
+    blogToggle.addEventListener('click', function () {
+      var collapsed = homeContent.classList.toggle('love-home-collapsed');
+      blogToggle.textContent = collapsed ? '展开博客内容 ↓' : '收起博客内容 ↑';
+      if (!collapsed) {
+        homeContent.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  }
+
+  var start = new Date('2025-12-13T00:00:00+08:00');
+  function tick() {
+    var ms = Date.now() - start.getTime();
+    if (ms < 0) ms = 0;
+    var d = Math.floor(ms / 86400000);
+    var h = Math.floor((ms % 86400000) / 3600000);
+    var m = Math.floor((ms % 3600000) / 60000);
+    var s = Math.floor((ms % 60000) / 1000);
+    var dd = document.getElementById('love-days');
+    var hh = document.getElementById('love-hours');
+    var mm = document.getElementById('love-minutes');
+    var ss = document.getElementById('love-seconds');
+    if (dd) dd.textContent = d;
+    if (hh) hh.textContent = pad(h);
+    if (mm) mm.textContent = pad(m);
+    if (ss) ss.textContent = pad(s);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  var glyphs = ['♥', '❤', '💗', '💕'];
+  function spawn() {
+    var i = document.createElement('i');
+    i.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+    i.style.left = (Math.random() * 100) + '%';
+    i.style.fontSize = (14 + Math.random() * 20) + 'px';
+    i.style.animationDuration = (6 + Math.random() * 7) + 's';
+    i.style.animationDelay = (Math.random() * 3) + 's';
+    hearts.appendChild(i);
+    setTimeout(function () { if (i.parentNode) i.parentNode.removeChild(i); }, 16000);
+  }
+  for (var k = 0; k < 20; k++) { spawn(); }
+  setInterval(spawn, 800);
+})();
+</script>
